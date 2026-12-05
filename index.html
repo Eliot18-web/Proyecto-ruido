@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="Panel de domótica controlado por comandos de voz.">
+  <title>Domótica por voz | SENATI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">⌁</span>
+        <span>SENATI <span class="brand-divider">/</span> SMART HOME</span>
+      </div>
+      <div class="system-pill">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusLabel">Sistema listo</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="pageTitle">
+        <p class="eyebrow"><span class="eyebrow-line"></span> CONTROL POR VOZ · AUDIO IA</p>
+        <h1 id="pageTitle">Tu espacio,<br><span>en sintonía.</span></h1>
+        <p class="intro-copy">Controla la luz con tu voz. El modelo de audio se ejecuta en este navegador.</p>
+      </section>
+
+      <div class="dashboard">
+        <section class="card listening-card" aria-labelledby="listeningTitle">
+          <div class="card-heading">
+            <div>
+              <p class="section-label">01 / RECONOCIMIENTO</p>
+              <h2 id="listeningTitle">Escucha inteligente</h2>
+            </div>
+            <span class="live-tag" id="liveTag"><span></span> EN ESPERA</span>
+          </div>
+
+          <div class="sound-visual" id="soundVisual" aria-hidden="true">
+            <div class="sound-ring sound-ring-outer"></div>
+            <div class="sound-ring sound-ring-inner"></div>
+            <div class="sound-core">
+              <svg class="mic-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="9" y="2.5" width="6" height="12" rx="3" stroke="currentColor" stroke-width="1.7"></rect>
+                <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5m-3.5 0h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+              </svg>
+            </div>
+            <div class="sound-bars">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+          </div>
+
+          <p class="listen-status" id="estadoSistema" role="status" aria-live="polite">Listo para escuchar</p>
+          <p class="listen-hint" id="listenHint">Activa el micrófono y di un comando</p>
+
+          <div class="button-row">
+            <button class="button button-primary" id="btnIniciar" type="button">
+              <span class="button-icon" aria-hidden="true">◉</span>
+              <span>Activar micrófono</span>
+            </button>
+            <button class="button button-secondary" id="btnDetener" type="button" disabled>
+              Detener
+            </button>
+          </div>
+
+          <div class="permission-note">
+            <span aria-hidden="true">i</span>
+            <p>Necesitas permitir el micrófono. Abre esta página en <strong>localhost</strong> o mediante <strong>HTTPS</strong>.</p>
+          </div>
+
+          <div class="recognition">
+            <div class="recognition-heading">
+              <h3>Señal reconocida</h3>
+              <span>CONFIANZA</span>
+            </div>
+            <div id="probabilidades" class="probabilities" aria-live="polite">
+              <p class="empty-state">Las probabilidades aparecerán aquí al iniciar.</p>
+            </div>
+          </div>
+        </section>
+
+        <aside class="right-column">
+          <section class="card device-card" aria-labelledby="deviceTitle">
+            <div class="card-heading compact-heading">
+              <div>
+                <p class="section-label">02 / DISPOSITIVO</p>
+                <h2 id="deviceTitle">Luz principal</h2>
+              </div>
+              <span class="device-number">01</span>
+            </div>
+            <div class="device-display" id="deviceDisplay">
+              <div class="light-halo"></div>
+              <span class="light-icon" id="foco" aria-hidden="true">☼</span>
+            </div>
+            <div class="device-state">
+              <div>
+                <span class="state-caption">ESTADO ACTUAL</span>
+                <p id="deviceState">Apagada</p>
+              </div>
+              <span class="state-indicator" id="deviceIndicator"></span>
+            </div>
+          </section>
+
+          <section class="card history-card" aria-labelledby="historyTitle">
+            <div class="card-heading compact-heading">
+              <div>
+                <p class="section-label">03 / ACTIVIDAD</p>
+                <h2 id="historyTitle">Últimos comandos</h2>
+              </div>
+              <span class="history-count" id="historyCount">00</span>
+            </div>
+            <ol id="historial" class="history-list" aria-live="polite">
+              <li class="history-empty">Aún no hay comandos. Prueba diciendo “encender”.</li>
+            </ol>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <footer>
+      <span>Procesamiento local con TensorFlow.js</span>
+      <span class="footer-divider">·</span>
+      <span>Tu audio no sale de este dispositivo</span>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.3.1/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/speech-commands@0.4.0/dist/speech-commands.min.js"></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
